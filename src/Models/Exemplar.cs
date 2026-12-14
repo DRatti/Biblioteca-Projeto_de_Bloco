@@ -1,0 +1,19 @@
+using src.Enums;
+
+namespace src.Models;
+
+public class Exemplar
+{
+    public Livro livro {get; private set;}
+    public string CodigoPatrimonio{get; private set;}
+    public EstadoConservacao Conservacao{get; private set;}
+    public bool Disponivel{get; private set;}
+
+    public Exemplar(string CodigoPatrimonio, EstadoConservacao Conservacao, bool Disponivel, Livro livro)
+    {
+        this.CodigoPatrimonio = CodigoPatrimonio;
+        this.Conservacao = Conservacao;
+        this.Disponivel = Disponivel;
+        this.livro = livro;
+    }
+}
