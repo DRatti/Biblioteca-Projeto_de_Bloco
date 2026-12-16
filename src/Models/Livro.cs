@@ -13,5 +13,20 @@ public class Livro
         this.Isbn = Isbn;
     }
 
-    
+    public static bool ValidarIsbn(string isbn)
+    {
+        string[] isbnSeparado = isbn.Split("-");
+
+        if(isbnSeparado.Length != 5)
+            return false;
+        
+        bool apenasDigitos = isbn.All(char.IsDigit);
+        bool tamanhoCorreto = isbnSeparado[0].Length == 2 && isbnSeparado[1].Length == 3 && isbnSeparado[2].Length == 5 && 
+            isbnSeparado[3].Length == 2 && isbnSeparado[4].Length == 1;
+        
+        if(apenasDigitos && tamanhoCorreto)
+            return true;
+        
+        return false;
+    }
 }
