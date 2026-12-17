@@ -1,4 +1,5 @@
-﻿using src.Enums;
+﻿using src.CustomExceptions;
+using src.Enums;
 using src.Models;
 
 namespace src;
@@ -147,7 +148,7 @@ public class Program
         if(livro != null)
             return livro;
         
-        return null;
+        throw new LivroNaoEncontradoException();
     }
 
     public static void ConsultarLivros()
@@ -275,8 +276,7 @@ public class Program
         Livro? livro = AcharLivro(titulo, autor);
         if(livro == null)
         {
-            Console.WriteLine("> Livro não encontrado.");
-            return;
+            throw new LivroNaoEncontradoException();
         }
 
         Console.Write("\nCodigo do exemplar: ");
@@ -376,7 +376,14 @@ public class Program
                     RegistrarLivro();
                     break;
                 case 3:
-                    RegistrarExemplar();
+                    try{
+                        RegistrarExemplar();
+                    }
+                    catch (LivroNaoEncontradoException e)
+                    {
+                        Console.WriteLine(e.Message);
+                        Console.WriteLine("> Operação interrompida.");
+                    }
                     break;
                 case 4:
                     ConsultarLivros();
@@ -411,6 +418,8 @@ public class Program
                     break;
                 case 2:
                     Console.WriteLine($"\nNome: {membro.Nome}\nMatrícula: {membro.Matricula}\nTipo: {membro.Tipo}");
+                    Console.Write("> ENTER para voltar");
+                    Console.ReadLine();
                     break;
                 case 0:
                     Console.WriteLine("> Voltando ao menu principal...");
