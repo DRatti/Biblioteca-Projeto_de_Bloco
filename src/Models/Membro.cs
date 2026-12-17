@@ -1,6 +1,4 @@
 namespace src.Models;
-
-using System.Reflection;
 using src.Enums;
 
 public class Membro

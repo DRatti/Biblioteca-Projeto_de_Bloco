@@ -29,4 +29,12 @@ public class Livro
         
         return false;
     }
+
+    public string InformacoesLivro()
+    {
+        string topo = $"\n=== {this.Titulo} ===\n";
+        string inferior = "\n=====                       =====\n";
+        return topo + $"Autor: {this.Autor}\nISBN: {this.Isbn}" + inferior;
+    }
+
 }
