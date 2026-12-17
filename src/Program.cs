@@ -62,6 +62,7 @@ public class Program
         Console.WriteLine("3 - Registrar Exemplar");
         Console.WriteLine("4 - Registrar Multa");
         Console.WriteLine("5 - Registrar Empréstimo");
+        Console.WriteLine("6 - Registrar Membro");
         Console.WriteLine("0 - Voltar");
         Console.WriteLine("+++++++++++++++++++++++++++++++++++++++++++++++++++++++");
     }
@@ -254,6 +255,55 @@ public class Program
             }
         }
     }
+
+    private static void RegistrarMembro()
+    {
+        Console.Write("\nNome: ");
+        string? nome = Console.ReadLine();
+        if(string.IsNullOrEmpty(nome))
+        {
+            Console.WriteLine("Nome vazio!");
+            return;
+        }
+            
+        Console.Write("\nMatrícula: ");
+        string? matricula = Console.ReadLine();
+        if(string.IsNullOrEmpty(matricula))
+        {
+            Console.WriteLine("Matrícula inválida!");
+            return;
+        }else if (!Membro.MatriculaValida(matricula))
+        {
+            Console.WriteLine("Matrícula inválida!");
+            return;
+        }
+
+        Console.Write("\nTipo (1 - Aluno | 2 - Professor | 3 - Funcionário) : ");
+        bool conversao = int.TryParse(Console.ReadLine(), out int tipo);
+        if (conversao)
+        {
+            switch (tipo)
+            {
+                case 1:
+                    Console.WriteLine("> Membro cadastrado!");
+                    MembrosCadastrados.Add(new Membro(nome, matricula, TipoMembro.ALUNO));
+                    break;
+                case 2:
+                    Console.WriteLine("> Membro cadastrado!");
+                    MembrosCadastrados.Add(new Membro(nome, matricula, TipoMembro.PROFESSOR));
+                    break;
+                case 3:
+                    Console.WriteLine("> Membro cadastrado!");
+                    MembrosCadastrados.Add(new Membro(nome, matricula, TipoMembro.FUNCIONARIO));
+                    break;
+                default:
+                    Console.WriteLine("> Membro não foi cadastrado, tipo inválido!");
+                    break;
+            }
+        }
+
+    }
+    
     public static void FluxoAdministrador()
     {
         int opcao;
@@ -276,6 +326,9 @@ public class Program
                     break;
                 case 5:
                     break;
+                case 6:
+                    RegistrarMembro();
+                    break;
                 case 0:
                     break;
                 default:
@@ -283,4 +336,12 @@ public class Program
             }
         }while(opcao != 0);
     }
+
+    
+
+    public static void FluxoMembro()
+    {
+        
+    }
+
 }
