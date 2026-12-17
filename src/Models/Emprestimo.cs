@@ -22,4 +22,20 @@ public class Emprestimo
         this.DataRetirada = DateTime.Now;
     }
 
+    public int CalcularAtrasoEmDias()
+    {
+        return (DateTime.Now - this.DataRetirada).Days;
+    }
+
+    public int CalcularAtrasoEmDias(DateTime dataComparacao)
+    {
+        return (dataComparacao - this.DataRetirada).Days;
+    }
+
+    public void RegistrarDevolucao()
+    {
+        this.DataEfetivaDevolucao = DateTime.Now;
+        Console.WriteLine("Devolução registrada.");
+    }
+
 }

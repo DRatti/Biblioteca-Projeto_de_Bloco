@@ -25,4 +25,10 @@ public class Reserva
         this.Membro = membro;
         this.Status = status;
     }
+
+    public void AtualizarStatusReserva(StatusReserva status)
+    {
+        this.Status = status;
+        Console.WriteLine("> Status atualizado.");
+    }
 }

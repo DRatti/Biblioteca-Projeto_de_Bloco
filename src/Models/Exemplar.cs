@@ -16,4 +16,16 @@ public class Exemplar
         this.Disponivel = Disponivel;
         this.Livro = livro;
     }
+
+    public void AtualizarConservacao(EstadoConservacao conservacao)
+    {
+        this.Conservacao = conservacao;
+        Console.WriteLine("> Estado de conservação atualizado.");
+    }
+
+    public void AtualizarDisponibilidade(bool disponivel)
+    {
+        this.Disponivel = disponivel;
+        Console.WriteLine("> Estado de disponibilidade atualizado.");
+    }
 }

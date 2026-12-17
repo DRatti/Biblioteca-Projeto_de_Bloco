@@ -28,4 +28,15 @@ class Multa
         this.Situacao = SituacaoPagamento.PENDENTE;
     }
 
+    public void AtualizarSituacaoPagamento(SituacaoPagamento situacao)
+    {
+        this.Situacao = situacao;
+        Console.WriteLine("> Situação de pagamento atualizada.");
+    }
+
+    public double CalcularValorDevido()
+    {
+        return (DateTime.Now - this.DataInicio).Days * this.ValorDiario;
+    }
+
 }
