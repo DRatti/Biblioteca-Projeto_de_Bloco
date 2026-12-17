@@ -1,7 +1,4 @@
-﻿using System.Reflection.Metadata;
-using System.Runtime.CompilerServices;
-using System.Runtime.Intrinsics.Arm;
-using src.Enums;
+﻿using src.Enums;
 using src.Models;
 
 namespace src;
@@ -12,7 +9,7 @@ public class Program
     public static List<Usuario> Adms = new List<Usuario>() {new Usuario("Diego", "adm123", TipoPerfil.ADMINISTRADOR)};
     public static List<Livro> LivrosCadastrados = new List<Livro>();
     public static List<Exemplar> ExemplaresCadastrados = new List<Exemplar>();
-    public static List<Membro> MembrosCadastrados = new List<Membro>();
+    public static List<Membro> MembrosCadastrados = new List<Membro>(){new Membro("Felipe", "123456-78", TipoMembro.FUNCIONARIO)};
 
     public static void Main(string[] args)
     {
@@ -31,7 +28,9 @@ public class Program
                     }
                     break;
                 case 2:
-                    Console.WriteLine("opcao 2");
+                    bool membroValido = LoginMembro(out Membro? membro);
+                    if(membroValido && membro != null)
+                        FluxoMembro(membro);
                     break;
                 case 0:
                     Console.WriteLine("> Saindo do sistema...");
@@ -45,7 +44,7 @@ public class Program
 
     public static void DesenharMenuInicial()
     {
-        Console.WriteLine("============  Sistema Biblioteca  ============");
+        Console.WriteLine("\n\n============  Sistema Biblioteca  ============");
         Console.WriteLine("\n--> Selecione um opção\n");
         Console.WriteLine("1 - Bibliotecario / Administrador");
         Console.WriteLine("2 - Membro\n");
@@ -53,15 +52,25 @@ public class Program
         Console.WriteLine("==============================================");
     }
 
+    public static void DesenharMenuMembro()
+    {
+        Console.WriteLine("\n\n============  Sistema Biblioteca - Membro ============");
+        Console.WriteLine("\n--> Selecione um opção\n");
+        Console.WriteLine("1 - Consultar Livros");
+        Console.WriteLine("2 - Informações de conta\n");
+        Console.WriteLine("0 - Sair");
+        Console.WriteLine("==============================================");
+    }
+
     public static void DesenharMenuAdministrador()
     {
-        Console.WriteLine("++++++++++  Sistema Biblioteca - Gerenciador ++++++++++");
+        Console.WriteLine("\n\n++++++++++  Sistema Biblioteca - Gerenciador ++++++++++");
         Console.WriteLine("\n--> Selecione um opção\n");
         Console.WriteLine("1 - Registrar novo Usuário (Administrador/Bibliotecário)");
         Console.WriteLine("2 - Registrar Livro");
         Console.WriteLine("3 - Registrar Exemplar");
-        Console.WriteLine("4 - Registrar Multa");
-        Console.WriteLine("5 - Registrar Empréstimo");
+        Console.WriteLine("4 - Consultar Livros");
+        Console.WriteLine("5 - Consultar Membros");
         Console.WriteLine("6 - Registrar Membro");
         Console.WriteLine("0 - Voltar");
         Console.WriteLine("+++++++++++++++++++++++++++++++++++++++++++++++++++++++");
@@ -104,6 +113,31 @@ public class Program
         return false;
     }
 
+    public static bool LoginMembro(out Membro? membroLogado)
+    {
+        Console.Write("Matrícula:");
+        string? matricula = Console.ReadLine();
+        matricula = string.IsNullOrEmpty(matricula) ? "" : matricula;
+        if (!Membro.MatriculaValida(matricula))
+        {
+            Console.WriteLine("Matrícula inválida!");
+            membroLogado = null;
+            return false;
+        }
+
+        Membro? membro = MembrosCadastrados.Find(m => m.Matricula.Equals(matricula));
+        if(membro != null)
+        {
+            Console.WriteLine($"Logado com sucesso! Bem-vindo {membro.Nome}");
+            membroLogado = membro;
+            return true;
+        }
+
+        Console.WriteLine("Membro não cadastrado.");
+        membroLogado = null;
+        return false;
+    }
+
     public static Livro? AcharLivro(string titulo, string autor)
     {
         Livro? livro = LivrosCadastrados.Find(l => (
@@ -116,11 +150,33 @@ public class Program
         return null;
     }
 
+    public static void ConsultarLivros()
+    {
+        foreach(Livro l in LivrosCadastrados)
+        {
+            Console.WriteLine(l.InformacoesLivro());
+        }
+
+        Console.Write("> ENTER para voltar");
+        Console.ReadLine();
+    }
+
+    public static void ConsultarMembros()
+    {
+        foreach(Membro m in MembrosCadastrados)
+        {
+            Console.WriteLine($"--> {m.Nome} | {m.Matricula}");
+        }
+
+        Console.Write("> ENTER para voltar");
+        Console.ReadLine();
+    }
+
     public static void RegistrarLivro()
     {
         Console.Write("\nDigite o título do Livro:");
         string? titulo = Console.ReadLine();
-        if(titulo == null)
+        if(string.IsNullOrEmpty(titulo))
         {
             Console.WriteLine("Título vazio");
             return;
@@ -128,7 +184,7 @@ public class Program
 
         Console.Write("\nDigite o autor do Livro:");
         string? autor = Console.ReadLine();
-        if(autor == null)
+        if(string.IsNullOrEmpty(autor))
         {
             Console.WriteLine("Autor vazio");
             return;
@@ -136,7 +192,7 @@ public class Program
 
         Console.Write("\nDigite o ISBN do Livro:");
         string? isbn = Console.ReadLine();
-        if(isbn == null)
+        if(string.IsNullOrEmpty(isbn))
         {
             Console.WriteLine("Isbn vazio");
             return;
@@ -210,7 +266,7 @@ public class Program
         Console.Write("\nAutor do livro: ");
         string? autor = Console.ReadLine();
 
-        if(titulo == null || autor == null)
+        if(string.IsNullOrEmpty(titulo) || string.IsNullOrEmpty(autor))
         {
             Console.WriteLine("> Livro não encontrado.");
             return;
@@ -323,25 +379,48 @@ public class Program
                     RegistrarExemplar();
                     break;
                 case 4:
+                    ConsultarLivros();
                     break;
                 case 5:
+                    ConsultarMembros();
                     break;
                 case 6:
                     RegistrarMembro();
                     break;
                 case 0:
+                    Console.WriteLine("> Voltando ao menu principal...");
                     break;
                 default:
+                    Console.WriteLine("> Comando Inválido!");
                     break;
             }
         }while(opcao != 0);
     }
 
-    
-
-    public static void FluxoMembro()
+    public static void FluxoMembro(Membro membro)
     {
-        
+        int opcao;
+        do
+        {
+            DesenharMenuMembro();
+            opcao = ReceberOpcao();
+            switch (opcao)
+            {
+                case 1:
+                    ConsultarLivros();
+                    break;
+                case 2:
+                    Console.WriteLine($"\nNome: {membro.Nome}\nMatrícula: {membro.Matricula}\nTipo: {membro.Tipo}");
+                    break;
+                case 0:
+                    Console.WriteLine("> Voltando ao menu principal...");
+                    break;
+                default:
+                    Console.WriteLine("> Comando Inválido!");
+                    break;
+                
+            }
+        }while(opcao != 0);
     }
 
 }
