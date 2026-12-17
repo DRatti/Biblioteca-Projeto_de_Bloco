@@ -1,4 +1,5 @@
 ﻿using System.Reflection.Metadata;
+using System.Runtime.CompilerServices;
 using System.Runtime.Intrinsics.Arm;
 using src.Enums;
 using src.Models;
@@ -102,6 +103,18 @@ public class Program
         return false;
     }
 
+    public static Livro? AcharLivro(string titulo, string autor)
+    {
+        Livro? livro = LivrosCadastrados.Find(l => (
+            l.Autor.ToUpper().Equals(autor.ToUpper()) &&
+            l.Titulo.ToUpper().Equals(titulo.ToUpper())
+        ));
+        if(livro != null)
+            return livro;
+        
+        return null;
+    }
+
     public static void RegistrarLivro()
     {
         Console.Write("\nDigite o título do Livro:");
@@ -183,6 +196,64 @@ public class Program
         }
     }
 
+    public static void RegistrarExemplar()
+    {
+        if(LivrosCadastrados.Count <= 0)
+        {
+            Console.WriteLine("> Não há livros cadastrados!");
+            return;
+        }
+
+        Console.Write("\nTitulo do livro: ");
+        string? titulo = Console.ReadLine();
+        Console.Write("\nAutor do livro: ");
+        string? autor = Console.ReadLine();
+
+        if(titulo == null || autor == null)
+        {
+            Console.WriteLine("> Livro não encontrado.");
+            return;
+        }
+        
+        Livro? livro = AcharLivro(titulo, autor);
+        if(livro == null)
+        {
+            Console.WriteLine("> Livro não encontrado.");
+            return;
+        }
+
+        Console.Write("\nCodigo do exemplar: ");
+        string? codigo = Console.ReadLine();
+        if (string.IsNullOrEmpty(codigo))
+        {
+            Console.WriteLine("Codigo vazio.");
+            return;
+        }
+
+        Console.Write("\nConservação (1 - Novo | 2 - Danificado | 3 - Indisponível) : ");
+        bool conversao = int.TryParse(Console.ReadLine(), out int conservacao);
+        if (conversao)
+        {
+            switch (conservacao)
+            {
+                case 1:
+                    Console.WriteLine("> Exemplar cadastrado!");
+                    ExemplaresCadastrados.Add(new Exemplar(codigo, EstadoConservacao.NOVO, true, livro));
+                    break;
+                case 2:
+                    Console.WriteLine("> Exemplar cadastrado!");
+                    ExemplaresCadastrados.Add(new Exemplar(codigo, EstadoConservacao.DANIFICADO, true, livro));
+                    break;
+                case 3:
+                    Console.WriteLine("> Exemplar cadastrado!");
+                    ExemplaresCadastrados.Add(new Exemplar(codigo, EstadoConservacao.INDISPONIVEL, false, livro));
+                    break;
+                default:
+                    Console.WriteLine("> Exemplar não foi cadastrado, estado de conservação inválido!");
+                    break;
+            }
+        }
+    }
     public static void FluxoAdministrador()
     {
         int opcao;
@@ -199,6 +270,7 @@ public class Program
                     RegistrarLivro();
                     break;
                 case 3:
+                    RegistrarExemplar();
                     break;
                 case 4:
                     break;

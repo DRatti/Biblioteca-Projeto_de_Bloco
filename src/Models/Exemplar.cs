@@ -4,7 +4,7 @@ namespace src.Models;
 
 public class Exemplar
 {
-    public Livro livro {get; private set;}
+    public Livro Livro {get; private set;}
     public string CodigoPatrimonio{get; private set;}
     public EstadoConservacao Conservacao{get; private set;}
     public bool Disponivel{get; private set;}
@@ -14,6 +14,6 @@ public class Exemplar
         this.CodigoPatrimonio = CodigoPatrimonio;
         this.Conservacao = Conservacao;
         this.Disponivel = Disponivel;
-        this.livro = livro;
+        this.Livro = livro;
     }
 }
