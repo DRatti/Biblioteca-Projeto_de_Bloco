@@ -24,6 +24,7 @@ public class Reserva
         this.Livro = livro;
         this.Membro = membro;
         this.Status = status;
+        this.DataReservada = DateTime.Now;
     }
 
     public void AtualizarStatusReserva(StatusReserva status)
